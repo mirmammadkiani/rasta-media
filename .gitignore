@@ -3,6 +3,7 @@ dist/
 .DS_Store
 .env*
 *.local
+public/fonts/
 .art/
 .qa/
 playwright-report/

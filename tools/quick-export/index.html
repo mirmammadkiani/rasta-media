@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#9586ed" />
+    <meta
+      name="description"
+      content="از یک تصویر دو خروجی PNG برای کاموا و شبکه‌های اجتماعی بگیرید. برش و تنظیم کادر در مرورگر انجام می‌شود."
+    />
+    <title>خروجی سریع | رسانه‌ی رستا</title>
+    <link rel="icon" type="image/png" href="/src/assets/computer.png" />
+    <link rel="stylesheet" href="/src/shared/base.css" />
+    <link rel="stylesheet" href="/src/quick-export/editor.css" />
+    <script type="module" src="/src/quick-export/main.ts"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="bevel back" href="../../"><span id="back-icon"></span>خانه</a>
+      <a class="brand" href="../../" aria-label="رسانه‌ی رستا"></a>
+    </header>
+    <main class="workspace">
+      <section class="window editor" aria-labelledby="heading">
+        <header class="window-bar">
+          <span id="image-icon"></span>
+          <h1 id="heading">خروجی سریع</h1>
+          <button id="replace" class="bevel" hidden>تغییر تصویر</button>
+        </header>
+        <div class="workarea">
+          <input type="file" id="file" accept="image/*" hidden />
+          <div id="stage">
+            <canvas
+              id="canvas"
+              class="checker"
+              width="1920"
+              height="1080"
+              tabindex="0"
+              aria-label="تصویر را با ماوس، لمس یا کلیدهای جهت جابه‌جا کنید"
+              hidden
+            ></canvas>
+            <div id="guides" aria-hidden="true"><div class="square"></div></div>
+            <div id="empty">
+              <span id="upload-icon"></span>
+              <button id="choose" class="bevel">انتخاب تصویر</button>
+              <span class="drop-note">یا تصویر را اینجا رها کنید</span>
+            </div>
+          </div>
+          <fieldset id="controls" disabled>
+            <div class="adjustments">
+              <button id="center" class="bevel" title="قرار دادن تصویر در مرکز">
+                <span id="center-icon"></span>وسط‌چین
+              </button>
+              <button id="crop" class="bevel"><span id="crop-icon"></span>برش</button>
+              <button id="lock" class="bevel" aria-pressed="false">قفل جای تصویر</button>
+              <button
+                id="reset"
+                class="bevel"
+                title="بازنشانی اندازه و موقعیت"
+                aria-label="بازنشانی اندازه و موقعیت"
+              ></button>
+            </div>
+            <div class="zoom-row">
+              <label for="scale">اندازه</label>
+              <input id="scale" type="range" dir="ltr" min="5" max="500" value="100" />
+              <output for="scale" id="percentage" dir="ltr">۱۰۰٪</output>
+              <label class="toggle"
+                ><input id="show-guides" type="checkbox" checked />خطوط راهنما</label
+              >
+            </div>
+          </fieldset>
+        </div>
+      </section>
+      <section class="window settings" aria-labelledby="settings-title">
+        <header class="window-bar">
+          <span id="save-icon"></span>
+          <h2 id="settings-title">تنظیمات خروجی</h2>
+        </header>
+        <div class="options">
+          <div>
+            <label for="name">نام فایل</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="مثلاً جشنواره"
+              dir="auto"
+              maxlength="100"
+              autocomplete="off"
+            />
+          </div>
+          <fieldset class="backgrounds">
+            <legend>پس‌زمینه</legend>
+            <div class="swatches">
+              <label title="شفاف"
+                ><input type="radio" name="background" value="" checked aria-label="شفاف" /><span
+                  class="checker"
+                ></span
+              ></label>
+              <label title="کرم"
+                ><input type="radio" name="background" value="#f3e6b2" aria-label="کرم" /><span
+                  style="background: #f3e6b2"
+                ></span
+              ></label>
+              <label title="نارنجی"
+                ><input type="radio" name="background" value="#ffc173" aria-label="نارنجی" /><span
+                  style="background: #ffc173"
+                ></span
+              ></label>
+              <label title="یاسی"
+                ><input type="radio" name="background" value="#a59cfc" aria-label="یاسی" /><span
+                  style="background: #a59cfc"
+                ></span
+              ></label>
+              <label title="سفید"
+                ><input type="radio" name="background" value="#ffffff" aria-label="سفید" /><span
+                  style="background: white"
+                ></span
+              ></label>
+              <label class="custom" title="رنگ دلخواه"
+                ><input id="custom" type="color" value="#ff377f" aria-label="رنگ دلخواه" /><span
+                  id="palette"
+                ></span
+              ></label>
+            </div>
+          </fieldset>
+          <fieldset class="downloads" id="downloads" disabled>
+            <legend>دریافت PNG</legend>
+            <button class="download bevel" id="kamva">
+              <span class="ratio" dir="ltr">۱۶:۹</span>
+              <span class="details"><b>کاموا</b><small dir="ltr">1920 × 1080</small></span>
+              <span class="download-icon"></span>
+            </button>
+            <bdi id="kamva-name"></bdi>
+            <button class="download bevel" id="social">
+              <span class="ratio" dir="ltr">۱:۱</span>
+              <span class="details"
+                ><b>شبکه‌های اجتماعی</b><small dir="ltr">1080 × 1080</small></span
+              >
+              <span class="download-icon"></span>
+            </button>
+            <bdi id="social-name"></bdi>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+    <p class="hint" id="status" role="status">تصویر روی دستگاه شما می‌ماند.</p>
+    <dialog class="window" id="crop-dialog" aria-labelledby="crop-title">
+      <header class="window-bar">
+        <h2 id="crop-title">برش تصویر</h2>
+        <button id="cancel-crop" class="icon-button bevel" aria-label="بستن"></button>
+      </header>
+      <div class="crop-body">
+        <p>گوشه‌های کادر را بکشید تا محدودهٔ برش مشخص شود.</p>
+        <div class="crop-viewport">
+          <div class="checker" id="crop-source">
+            <canvas id="original"></canvas>
+            <div id="selection" tabindex="0" aria-label="محدودهٔ برش">
+              <button data-corner="nw" aria-label="گوشهٔ بالا چپ"></button>
+              <button data-corner="ne" aria-label="گوشهٔ بالا راست"></button>
+              <button data-corner="sw" aria-label="گوشهٔ پایین چپ"></button>
+              <button data-corner="se" aria-label="گوشهٔ پایین راست"></button>
+            </div>
+          </div>
+        </div>
+        <div class="crop-actions">
+          <button id="apply-crop" class="bevel">اعمال برش</button>
+          <button id="full" class="bevel">تصویر کامل</button>
+          <output id="dimensions" dir="ltr"></output>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

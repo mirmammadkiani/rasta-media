@@ -1,0 +1,188 @@
+@font-face {
+  font-family: Pelak;
+  font-weight: 100 550;
+  font-display: swap;
+  src:
+    url('/fonts/pelak-medium.woff2') format('woff2'),
+    local('Pelak Medium');
+}
+@font-face {
+  font-family: Pelak;
+  font-weight: 551 750;
+  font-display: swap;
+  src:
+    url('/fonts/pelak-bold.woff2') format('woff2'),
+    local('Pelak Bold');
+}
+@font-face {
+  font-family: Pelak;
+  font-weight: 751 1000;
+  font-display: swap;
+  src:
+    url('/fonts/pelak-black.woff2') format('woff2'),
+    local('Pelak Black');
+}
+
+:root {
+  --ink: #281943;
+  --cream: #fff1c6;
+  --paper: #fff9df;
+  --rose: #ff377f;
+  --sand: #f8a676;
+  --lilac: #b4a4fb;
+  --yellow: #ffda67;
+  font-family: Pelak, Tahoma, sans-serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: #a79dfc;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid #311384;
+  outline-offset: 5px;
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+}
+.pixel {
+  image-rendering: pixelated;
+}
+.brand {
+  width: clamp(86px, 9vw, 124px);
+  aspect-ratio: 1.78;
+  background: url('../assets/rasta-reference.png') 50.78% 10.55% / 506% auto no-repeat #f3e7b2;
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 3px 3px #fffced,
+    inset -3px -3px #ebba81,
+    0 4px var(--rose),
+    0 7px var(--ink),
+    3px 4px var(--ink),
+    -3px 4px var(--ink);
+  border-radius: 4px;
+}
+.bevel {
+  --face: var(--cream);
+  --edge: var(--sand);
+  --depth: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 850;
+  background-color: var(--face);
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  box-shadow:
+    inset 3px 3px #fff9e7,
+    inset -3px -3px var(--edge),
+    0 var(--depth) var(--ink);
+  transition:
+    transform 100ms,
+    filter 120ms,
+    box-shadow 100ms;
+}
+.bevel:enabled:hover,
+a.bevel:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+.bevel:enabled:active,
+a.bevel:active {
+  transform: translateY(var(--depth));
+  box-shadow: inset 2px 2px var(--edge);
+}
+.icon-button {
+  width: 46px;
+  height: 44px;
+  flex: none;
+}
+.icon-button svg {
+  width: 24px;
+  height: 24px;
+}
+.window {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  padding: 0;
+  line-height: 1.65;
+  color: var(--ink);
+  box-shadow:
+    inset 4px 4px var(--paper),
+    inset -4px -4px var(--sand),
+    6px 7px var(--ink);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--rose);
+  border-bottom: 4px solid var(--ink);
+  box-shadow:
+    inset 3px 3px #ff99ac,
+    inset -3px -3px #d31a65;
+}
+.window-bar h2 {
+  flex: 1;
+  font-weight: 900;
+  font-size: 1.4rem;
+}
+.window-bar .icon-button {
+  width: 35px;
+  height: 34px;
+  --depth: 2px;
+}
+dialog::backdrop {
+  background: rgb(37 19 75 / 46%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
