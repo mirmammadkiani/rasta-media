@@ -1,4 +1,4 @@
-import { HEIGHT, placement, SQUARE_LEFT, type Position, type Rect } from './geometry.ts'
+import { WIDTH, HEIGHT, placement, SQUARE_LEFT, type Position, type Rect } from './geometry.ts'
 
 export const suffixes = { kamva: 'kamva', social: 'social media' } as const
 export type Format = keyof typeof suffixes
@@ -41,20 +41,23 @@ export function render(ctx: CanvasRenderingContext2D, scene: Scene, background: 
     crop.y,
     crop.width,
     crop.height,
-    target.x,
+    target.x - (width === HEIGHT ? SQUARE_LEFT : 0),
     target.y,
     target.width,
     target.height,
   )
 }
 
-// Both files originate from one canvas. Guides and checkerboards only exist in CSS.
-export function outputCanvas(wide: HTMLCanvasElement, format: Format) {
-  if (format === 'kamva') return wide
-  const square = document.createElement('canvas')
-  square.width = square.height = HEIGHT
-  square.getContext('2d')!.drawImage(wide, SQUARE_LEFT, 0, HEIGHT, HEIGHT, 0, 0, HEIGHT, HEIGHT)
-  return square
+// Encode from the original image even when a preview frame is pending or its
+// graphics context was lost. The square uses the same scale and center line.
+export function outputCanvas(scene: Scene, background: string, format: Format) {
+  const output = document.createElement('canvas')
+  output.width = format === 'kamva' ? WIDTH : HEIGHT
+  output.height = HEIGHT
+  const context = output.getContext('2d', { willReadFrequently: true })
+  if (!context || context.isContextLost?.()) throw new Error('Canvas unavailable')
+  render(context, scene, background)
+  return output
 }
 
 export async function download(canvas: HTMLCanvasElement, filename: string) {

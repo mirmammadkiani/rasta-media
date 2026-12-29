@@ -21,6 +21,7 @@ const stage = byId('stage')
 const scale = byId<HTMLInputElement>('scale')
 const formats: Format[] = ['kamva', 'social']
 const digits = new Intl.NumberFormat('fa-IR')
+let customName = false
 let scene: Scene | undefined
 let locked = false
 let background = ''
@@ -73,7 +74,7 @@ async function load(file: File) {
   }
   scene?.source.close()
   scene = { source, crop: fullImage(source), position: centered() }
-  name.value = fileStem(file.name).slice(0, name.maxLength)
+  if (!customName) name.value = fileStem(file.name).slice(0, name.maxLength)
   names()
   stage.classList.add('ready')
   canvas.hidden = false
@@ -89,13 +90,21 @@ async function load(file: File) {
 setupIcons()
 setLock(false)
 names()
-name.oninput = names
-input.onchange = () => {
+canvas.addEventListener('contextrestored', refresh)
+name.oninput = () => {
+  customName = name.value.trim() !== ''
+  names()
+}
+function openSelectedFile() {
   const file = input.files?.[0]
   input.value = ''
   if (file) void load(file)
 }
-byId('choose').onclick = byId('replace').onclick = () => input.click()
+input.onchange = openSelectedFile
+if (input.files?.length) openSelectedFile()
+const choose = byId<HTMLButtonElement>('choose')
+choose.onclick = byId('replace').onclick = () => input.click()
+choose.disabled = false
 stage.addEventListener('dragover', (event) => {
   event.preventDefault()
   stage.classList.add('over')
@@ -174,8 +183,8 @@ for (const format of formats) {
     if (!scene) return
     button.disabled = true
     try {
-      if (frame) render(context, scene, background)
-      await download(outputCanvas(canvas, format), fileName(name.value, format))
+      const output = outputCanvas(scene, background, format)
+      await download(output, fileName(name.value, format))
       status(format === 'kamva' ? 'تصویر عریض آمادهٔ دریافت است.' : 'تصویر مربعی آمادهٔ دریافت است.')
     } catch {
       status('ذخیرهٔ تصویر انجام نشد. دوباره تلاش کنید.', true)

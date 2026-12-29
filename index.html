@@ -3,40 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#8178e0" />
+    <meta name="theme-color" content="#a59cfc" />
     <meta
       name="description"
       content="ابزارهای رسانه‌ی جمع علمی‌ترویجی رستا برای آماده‌سازی و خروجی گرفتن از تصاویر."
     />
     <title>رسانه‌ی رستا</title>
-    <link rel="icon" type="image/png" href="/src/assets/computer.png" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/mark.svg" />
     <link rel="stylesheet" href="/src/shared/base.css" />
     <link rel="stylesheet" href="/src/home.css" />
     <script type="module" src="/src/home.ts"></script>
   </head>
   <body class="home">
-    <header class="topbar">
-      <div class="brand" role="img" aria-label="رستا"></div>
-      <div id="utilities" class="utilities"></div>
-    </header>
+    <header class="brand" role="img" aria-label="جمع علمی‌ترویجی رستا"></header>
     <main class="start-screen">
-      <div class="mascot" aria-hidden="true">
-        <img class="computer" src="/src/assets/computer.png" alt="" />
-        <img class="blink" src="/src/assets/wink.png" alt="" />
-        <img class="heart" src="/src/assets/heart.png" alt="" />
-        <img class="spark one" src="/src/assets/star.png" alt="" />
-        <img class="spark two" src="/src/assets/star.png" alt="" />
-      </div>
-      <h1><img src="/src/assets/title.png" alt="رسانه‌ی رستا" width="205" height="49" /></h1>
-      <button class="launch bevel" id="tools" aria-haspopup="dialog" aria-controls="toolbox">
-        <img class="folder" src="/src/assets/folder.png" alt="" />
+      <h1>رسانه‌ی رستا</h1>
+      <button
+        class="launch bevel"
+        id="tools"
+        aria-haspopup="dialog"
+        aria-controls="toolbox"
+        disabled
+      >
+        <span id="folder"></span>
         ابزارها
         <span class="next" aria-hidden="true"></span>
       </button>
     </main>
     <dialog id="toolbox" class="window" aria-labelledby="tools-title">
       <header class="window-bar">
-        <img class="pixel" src="/src/assets/folder.png" width="30" alt="" />
+        <span id="folder-open"></span>
         <h2 id="tools-title">ابزارها</h2>
         <form method="dialog">
           <button class="icon-button bevel" id="close" aria-label="بستن"></button>

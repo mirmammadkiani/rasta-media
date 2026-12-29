@@ -5,6 +5,7 @@ import { PNG } from 'pngjs'
 const path = '/tools/quick-export/'
 
 async function loadImage(page: Page) {
+  await expect(page.locator('#choose')).toBeEnabled()
   const png = new PNG({ width: 216, height: 108 })
   png.data.fill(0)
   for (let y = 0; y < 108; y++)
@@ -27,6 +28,8 @@ async function save(page: Page, id: string, name: string) {
 
 test('home, tools popup, keyboard dismissal and return', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('h1')).toHaveText('رسانه‌ی رستا')
+  await expect(page.locator('h1 img')).toHaveCount(0)
   const open = page.getByRole('button', { name: 'ابزارها' })
   await open.click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -46,6 +49,10 @@ test('two real downloads share exact pixels and preserve alpha without guides', 
   await expect(page.locator('#kamva')).toBeDisabled()
   await loadImage(page)
   await page.locator('#name').fill('رستا')
+  // Export must not copy a stale or cleared preview buffer.
+  await page.locator('#canvas').evaluate((element: HTMLCanvasElement) => {
+    element.getContext('2d')!.clearRect(0, 0, element.width, element.height)
+  })
   const wide = await save(page, 'kamva', 'رستا - kamva.png')
   const social = await save(page, 'social', 'رستا - social media.png')
   expect([wide.width, wide.height, social.width, social.height]).toEqual([1920, 1080, 1080, 1080])

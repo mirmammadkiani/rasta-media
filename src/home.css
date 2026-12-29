@@ -1,126 +1,64 @@
 .home {
-  background: #a79dfc url('./assets/valley.png') center / 100% 100% no-repeat;
-  image-rendering: pixelated;
   display: grid;
-  position: relative;
-  overflow-x: clip;
-}
-.topbar {
-  position: absolute;
-  top: clamp(18px, 3.6vh, 40px);
-  inset-inline: clamp(20px, 3vw, 62px);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.utilities {
-  direction: ltr;
-  display: flex;
-  gap: 14px;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  padding: clamp(28px, 6.5svh, 88px) 12px 0;
 }
 .start-screen {
   align-self: center;
-  justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-block: max(88px, 11svh) max(90px, 21svh);
-  --size: min(57vw, 85svh, 900px);
-}
-.mascot {
-  position: relative;
-  width: calc(var(--size) * 0.281);
-  aspect-ratio: 68/56;
-  margin-inline-end: -2%;
-  animation: hover 5s ease-in-out infinite;
-}
-.computer,
-.blink {
-  width: 100%;
-  position: absolute;
-  inset: 0;
-}
-.blink {
-  opacity: 0;
-  animation: blink 4.2s steps(1) infinite;
-}
-.heart,
-.spark {
-  position: absolute;
-}
-.heart {
-  width: 19%;
-  top: -6%;
-  right: -12%;
-  animation: pulse 2.4s steps(3) infinite;
-}
-.one {
-  width: 14%;
-  top: 15%;
-  left: -24%;
-}
-.two {
-  width: 10%;
-  right: -25%;
-  bottom: 28%;
-  animation: pulse 3s steps(2) infinite;
+  display: grid;
+  justify-items: center;
+  gap: clamp(40px, 8svh, 100px);
+  padding-bottom: clamp(80px, 16svh, 200px);
 }
 .start-screen h1 {
-  width: var(--size);
-  margin-block: clamp(14px, 2.8svh, 36px) clamp(25px, 5svh, 60px);
-}
-.start-screen h1 img {
-  display: block;
-  width: 100%;
-  height: auto;
+  font-size: min(16vw, 21svh, 248px);
+  font-weight: 900;
+  line-height: 1.38;
+  white-space: nowrap;
+  color: #fff2bf;
+  -webkit-text-stroke: 0.04em var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.006em 0.008em var(--rose),
+    0.012em 0.016em var(--rose),
+    0.018em 0.024em var(--rose),
+    0.024em 0.032em var(--rose),
+    0.03em 0.04em var(--rose),
+    0.036em 0.048em var(--rose),
+    0.042em 0.056em var(--rose),
+    0.048em 0.064em var(--rose),
+    0.054em 0.072em var(--rose),
+    0.06em 0.08em var(--rose),
+    0.066em 0.088em var(--ink),
+    0.072em 0.096em var(--ink),
+    0.078em 0.104em var(--ink);
 }
 .launch {
-  position: relative;
-  --face: #ffda6b;
-  --edge: #f19c52;
+  --face: #ffc173;
+  --edge: #ed8956;
   --depth: 7px;
-  gap: 0.7em;
-  min-width: 8.1em;
-  min-height: 2.45em;
-  padding: 0.14em 0.75em;
+  gap: 0.6em;
+  min-width: 7.8em;
+  min-height: 2.35em;
+  padding: 0.12em 0.7em;
   border: 4px solid var(--ink);
-  border-radius: 7px;
   box-shadow:
-    inset 5px 5px #fff5c0,
+    inset 5px 5px #fff1bc,
     inset -5px -5px var(--edge),
-    0 5px #e97852,
-    0 9px var(--ink),
-    4px 5px var(--ink),
-    -4px 5px var(--ink);
-  font-size: clamp(1.65rem, min(2.5vw, 4.2svh), 2.45rem);
+    6px 7px var(--ink);
+  font-size: clamp(1.6rem, min(2.6vw, 4.5svh), 2.55rem);
   font-weight: 900;
   line-height: 1.35;
 }
-.folder {
-  width: 1.25em;
+.launch svg {
+  width: 1.08em;
+  height: 1.08em;
 }
 .next {
-  width: 0.45em;
-  height: 0.75em;
-  margin-inline-start: 0.18em;
-  background: var(--ink);
-  clip-path: polygon(
-    0 40%,
-    25% 40%,
-    25% 20%,
-    50% 20%,
-    50% 0,
-    100% 0,
-    100% 100%,
-    50% 100%,
-    50% 80%,
-    25% 80%,
-    25% 60%,
-    0 60%
-  );
-}
-.launch:hover .next {
-  animation: step 0.7s steps(2) infinite alternate;
+  border-block: 0.3em solid transparent;
+  border-right: 0.35em solid currentColor;
+  margin-right: 0.3em;
 }
 #toolbox {
   width: min(390px, 88vw);
@@ -171,66 +109,19 @@
     transform: translateY(12px) scale(0.96);
   }
 }
-@keyframes step {
-  to {
-    transform: translateX(-7px);
-  }
-}
-@keyframes blink {
-  94%,
-  97% {
-    opacity: 1;
-  }
-  98% {
-    opacity: 0;
-  }
-}
-@keyframes hover {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@keyframes pulse {
-  50% {
-    transform: scale(1.14) translateY(-4px);
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .home {
-    background-image: url('./assets/valley-small.png');
-  }
-  .start-screen {
-    --size: min(89vw, 73svh);
-    margin-block: 13svh 18svh;
-  }
-  .mascot {
-    width: min(39vw, 21svh);
-  }
-  .start-screen h1 {
-    margin-block: clamp(20px, 4svh, 40px) clamp(40px, 6svh, 64px);
-  }
-  .utilities {
-    gap: 10px;
-  }
-  .icon-button {
-    width: 42px;
-    height: 40px;
-  }
-}
 @media (max-height: 520px) and (orientation: landscape) {
-  .start-screen {
-    margin-block: 35px 60px;
-    --size: 78svh;
-  }
-  .launch {
-    font-size: 1.1rem;
+  .home {
+    padding-top: 20px;
   }
   .brand {
-    width: 76px;
+    width: 80px;
   }
-  .utilities .icon-button {
-    width: 36px;
-    height: 36px;
+  .start-screen {
+    padding-bottom: 42px;
+    gap: 24px;
+  }
+  .launch {
+    font-size: 1.2rem;
   }
 }
 @media (max-width: 375px) {

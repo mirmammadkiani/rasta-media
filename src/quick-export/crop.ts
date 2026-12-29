@@ -30,23 +30,19 @@ export function openCrop(source: ImageBitmap, initial: Rect, onApply: (crop: Rec
   function update(rect: Rect) {
     crop = rect
     const { width, height } = source
-    const box = area.getBoundingClientRect()
-    const left = crop.x / width,
-      top = crop.y / height
-    const w = crop.width / width,
-      h = crop.height / height
-    const edges = [
-      top * box.height,
-      (1 - left - w) * box.width,
-      (1 - top - h) * box.height,
-      left * box.width,
-    ]
-    selection.style.setProperty('--clip', edges.map((n) => `-${Math.max(14, n + 1)}px`).join(' '))
+    const x = (crop.x / width) * 100
+    const y = (crop.y / height) * 100
+    const w = (crop.width / width) * 100
+    const h = (crop.height / height) * 100
+    area.style.setProperty(
+      '--cutout',
+      `${x}% ${y}%, ${x + w}% ${y}%, ${x + w}% ${y + h}%, ${x}% ${y + h}%, ${x}% ${y}%`,
+    )
     Object.assign(selection.style, {
-      top: `${top * 100}%`,
-      left: `${left * 100}%`,
-      width: `${w * 100}%`,
-      height: `${h * 100}%`,
+      top: `${y}%`,
+      left: `${x}%`,
+      width: `${w}%`,
+      height: `${h}%`,
     })
     byId('dimensions').textContent = `${crop.width} × ${crop.height}`
   }
@@ -121,11 +117,9 @@ export function openCrop(source: ImageBitmap, initial: Rect, onApply: (crop: Rec
     },
     options,
   )
-  const observer = new ResizeObserver(() => update(crop))
   dialog.addEventListener(
     'close',
     () => {
-      observer.disconnect()
       listeners.abort()
       area.onpointermove = null
       preview.width = preview.height = 1
@@ -134,5 +128,4 @@ export function openCrop(source: ImageBitmap, initial: Rect, onApply: (crop: Rec
   )
   dialog.showModal()
   update(crop)
-  observer.observe(area)
 }
