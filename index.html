@@ -15,21 +15,28 @@
     <script type="module" src="/src/home.ts"></script>
   </head>
   <body class="home">
-    <header class="brand" role="img" aria-label="جمع علمی‌ترویجی رستا"></header>
-    <main class="start-screen">
-      <h1>رسانه‌ی رستا</h1>
-      <button
-        class="launch bevel"
-        id="tools"
-        aria-haspopup="dialog"
-        aria-controls="toolbox"
-        disabled
-      >
-        <span id="folder"></span>
-        ابزارها
-        <span class="next" aria-hidden="true"></span>
-      </button>
-    </main>
+    <div class="poster">
+      <div class="trim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="mast">
+        <div class="brand" role="img" aria-label="جمع علمی‌ترویجی رستا"></div>
+      </header>
+      <main class="start-screen">
+        <h1>رسانه‌ی رستا</h1>
+        <button
+          class="launch bevel"
+          id="tools"
+          aria-haspopup="dialog"
+          aria-controls="toolbox"
+          disabled
+        >
+          <span id="folder"></span>
+          ابزارها
+          <span class="next" aria-hidden="true"></span>
+        </button>
+      </main>
+      <div class="imprint" lang="en" dir="ltr" aria-hidden="true">RASTA MEDIA</div>
+      <div class="ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
     <dialog id="toolbox" class="window" aria-labelledby="tools-title">
       <header class="window-bar">
         <span id="folder-open"></span>

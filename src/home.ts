@@ -4,6 +4,11 @@ import arrow from '@phosphor-icons/core/bold/arrow-left-bold.svg?raw'
 import folder from '@phosphor-icons/core/bold/folder-simple-bold.svg?raw'
 import folderOpen from '@phosphor-icons/core/bold/folder-open-bold.svg?raw'
 import { byId, icon } from './shared/dom'
+import { renderTitle } from './title'
+
+void renderTitle(document.querySelector('h1')!).catch(() => {
+  // The styled text is already visible without the enhanced rendering.
+})
 
 icon(byId('folder'), folder)
 icon(byId('folder-open'), folderOpen)

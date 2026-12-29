@@ -30,6 +30,15 @@ test('home, tools popup, keyboard dismissal and return', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('h1')).toHaveText('رسانه‌ی رستا')
   await expect(page.locator('h1 img')).toHaveCount(0)
+  await expect(page.locator('h1 canvas')).toBeVisible({ timeout: 10000 })
+  const opaque = await page.locator('h1 canvas').evaluate((el: HTMLCanvasElement) => {
+    const pixels = el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data
+    let count = 0
+    for (let index = 3; index < pixels.length; index += 4) if (pixels[index]) count++
+    return count / (el.width * el.height)
+  })
+  expect(opaque).toBeGreaterThan(0.15)
+  expect(opaque).toBeLessThan(0.7)
   const open = page.getByRole('button', { name: 'ابزارها' })
   await open.click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -119,6 +128,10 @@ test('mobile layout keeps the menu and editor within the viewport', async ({ pag
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 812 })
     await page.goto('/')
+    await expect(page.locator('h1 canvas')).toBeVisible({ timeout: 10000 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
     await page.locator('#tools').click()
     await page.locator('.tool-link').click()
     await loadImage(page)

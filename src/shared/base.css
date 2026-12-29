@@ -91,9 +91,7 @@ svg {
   aspect-ratio: 1.75;
   background: #f3e6b2;
   border: clamp(4px, 0.42vw, 7px) solid var(--rose);
-  box-shadow:
-    inset 3px 3px #fffced,
-    -6px -7px var(--ink);
+  box-shadow: -6px -7px var(--ink);
 }
 .brand::before,
 .brand::after {
